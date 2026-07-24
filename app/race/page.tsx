@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 
 import { RaceFinderPage } from "@/features/race/components/race-finder-page";
-import { RaceTableSkeleton } from "@/features/race/components/race-table-skeleton";
+import { RaceCardGridSkeleton } from "@/features/race/components/race-card-grid-skeleton";
 
 export const metadata: Metadata = {
   title: "Race Finder",
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function RacePage() {
   return (
-    <Suspense fallback={<RaceTableSkeleton />}>
+    <Suspense fallback={<RaceCardGridSkeleton />}>
       <RaceFinderPage />
     </Suspense>
   );
