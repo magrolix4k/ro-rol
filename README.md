@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RO Toolbox
 
-## Getting Started
+Fast, focused reference tools for Ragnarok Online players (iRO / Landverse / Renewal). Built with Next.js 15 (App Router), React 19, TypeScript, TailwindCSS v4, and shadcn/ui.
 
-First, run the development server:
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other scripts: `npm run build`, `npm run start` (production, required for service worker / PWA testing), `npm run lint`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Stack
 
-## Learn More
+- Next.js 15 (App Router) + React 19 + strict TypeScript
+- TailwindCSS v4 (CSS-first config, no `tailwind.config.ts`) + shadcn/ui (Base UI primitives)
+- Zustand for feature-local state, Fuse.js for fuzzy search, TanStack Table for the data grid
+- Framer Motion for animation, recharts for the race distribution charts
+- next-themes (dark by default), manual PWA (hand-rolled `public/sw.js` + `public/manifest.json`, no Workbox)
 
-To learn more about Next.js, take a look at the following resources:
+## Architecture
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/                 routes (App Router)
+components/          shared, reusable, non-feature-specific UI (ui/, layout/, shared/, command-palette/, pwa/)
+features/<name>/     one folder per tool — components/, data/, hooks/, utils/ as needed
+hooks/                cross-feature hooks (clipboard, media query, reduced motion)
+lib/                  generic utilities (cn, csv, motion variants, constants)
+store/                Zustand stores
+types/                shared TypeScript types
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Adding a new tool**: create `features/<name>/` with its own `components/`, and any `data/`, `hooks/`, `utils/` it needs, plus a Zustand store in `store/<name>-store.ts` if it needs shared UI state. Add a route under `app/<name>/`, and flip its dashboard card from disabled to active in `app/page.tsx`. Existing features are never touched.
 
-## Deploy on Vercel
+## Live tools
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Race Finder** (`/race`) — fuzzy-search 58 MVP/Boss monsters by name, filter/sort by race, view distribution charts, copy or export results.
+- **Binary Switch Calculator** (`/binary`) — convert a 0-255 decimal socket value to/from its 8-bit switch representation.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Planned (disabled on the home dashboard): Element Finder, Size Finder, MVP Respawn, Damage Calculator, Card Encyclopedia.
